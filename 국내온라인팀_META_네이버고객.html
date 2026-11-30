@@ -487,14 +487,14 @@ html, body { margin:0; background:var(--color-bg); color:var(--color-fg); font-f
     <p class="sub">막대 = 공헌이익(META 제품 / 그 외 제품 / 공통 광고) · 선 = 네이버 매출 · 음영 = META 집행 기간 · 마우스를 올리면 그 달 값 · 누르면 아래 제품별이 그 달로 바뀝니다</p></div>
     </div>
     <div class="nv-chart" id="nvmChart" style="min-height:400px"></div>
-    <div class="nv-leg"><span><i style="background:var(--c-own)"></i>META 제품 공헌이익</span><span><i style="background:var(--c-naver)"></i>그 외 제품 공헌이익</span><span><i style="background:var(--c-etc)"></i>공통 광고 (상품 없음·PPL)</span><span><i style="background:var(--c-blue);height:3px"></i>네이버 매출</span></div></div>
+    <div class="nv-leg"><span><i style="background:var(--c-own)"></i>META 제품 공헌이익</span><span><i style="background:var(--c-naver)"></i>그 외 제품 공헌이익</span><span><i style="background:var(--c-etc)"></i>공통 광고 (상품 없음·PPL)</span><span><i style="background:var(--c-blue);height:3px"></i>네이버 매출</span></div>
+    <details class="nvm-det" style="margin-top:10px;border-top:1px solid var(--color-border-line);padding-top:8px"><summary style="cursor:pointer;font-weight:800;font-size:13px;color:var(--c-blue)">월별 손익표 보기 (매출 · 광고 전 이익 · 인앱 · META · 대행비 · PPL · 공헌이익)</summary><div style="margin-top:8px"><div class="tbl" style="max-height:none"><table class="nvt" id="nvmTbl"></table></div>
+    <p class="nv-note" id="nvmFee"></p>
+    <p class="nv-note">네이버 매출·광고 전 이익·인앱·PPL = KR B2C 손익 <b>네이버 필터</b> export (1~10월 월별 실적 · 11월 일별 실적, 1/1~11/29 합계 매출 8억 4,170만 · 광고 전 이익 4억 6,233만 · 인앱 2억 2,036만 · PPL 2,035만) · 정산월 = 전월 22일~당월 21일 (1월 정산은 1/1~21만) · 12월 정산은 11/22~29 진행 중 · <b>모든 비용 VAT 포함 · 대행비 반영</b></p></div></details></div>
   <div class="nv-p"><h3>핵심 요약</h3><ul class="nv-bul" id="nvmBul"></ul></div>
   <div class="nv-p" id="sec-cmp"><h3>핵심 제품 META 전후 비교 — 공헌이익 변화순 (네이버 · 월평균)</h3>
     <p class="sub">META 전 = 5~7월 평균 · META 후 = 9~11월 평균(11월은 1~29일) · 광고비는 인앱(SA·GFA·PPL)과 META+대행비(마크업)를 나눠서 표시 — META 안 한 제품은 META 0원 · 공헌이익 = 모두 뺀 후 · 모든 비용 VAT 포함 · 행을 누르면 월별 차트</p>
     <div class="tbl" style="max-height:none"><table class="nvt" id="nvmCmp"></table></div><p class="nv-note" id="nvmCmpNote"></p></div>
-  <div class="nv-p"><h3>월별 손익표 (네이버)</h3><div class="tbl" style="max-height:none"><table class="nvt" id="nvmTbl"></table></div>
-    <p class="nv-note" id="nvmFee"></p>
-    <p class="nv-note">네이버 매출·광고 전 이익·인앱·PPL = KR B2C 손익 <b>네이버 필터</b> export (1~10월 월별 실적 · 11월 일별 실적, 1/1~11/29 합계 매출 8억 4,170만 · 광고 전 이익 4억 6,233만 · 인앱 2억 2,036만 · PPL 2,035만) · 정산월 = 전월 22일~당월 21일 (1월 정산은 1/1~21만) · 12월 정산은 11/22~29 진행 중 · <b>모든 비용 VAT 포함 · 대행비 반영</b></p></div>
 </div>
 
 <div class="card nv" id="sec-nov">
