@@ -385,7 +385,7 @@ html, body { margin:0; background:var(--color-bg); color:var(--color-fg); font-f
   <section class="sec" id="tx">
 <!--RP-->
 <div class="card nv" id="rpRoot" style="padding:18px 20px">
-<div id="rpBar" style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:-4px -6px 0;border:1px solid var(--color-border-line);border-radius:14px;background:color-mix(in srgb, var(--color-panel) 96%, transparent);backdrop-filter:blur(8px);box-shadow:0 8px 20px -14px rgba(0,0,0,.5)"><span style="font-size:12px;font-weight:800;color:#a855f7">보고 요약 · META 집행 결과 (8/22~11/29)</span><span style="margin-left:auto;font-size:12px;font-weight:800;color:#a855f7">제품</span><div class="nv-seg" id="rpSeg"></div><span style="font-size:12px;font-weight:800;color:#a855f7">기간 (여러 달 선택)</span><div class="nv-seg" id="rpMon"></div></div>
+<div id="rpBar" style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:-4px -6px 0;border:1px solid var(--color-border-line);border-radius:14px;background:color-mix(in srgb, var(--color-panel) 96%, transparent);backdrop-filter:blur(8px);box-shadow:0 8px 20px -14px rgba(0,0,0,.5)"><span style="font-size:12px;font-weight:800;color:#a855f7">보고 요약 · META 집행 결과 (8/22~11/29)</span><span id="rpTip" class="rpTip" style="margin-left:auto" title="닫기">제품 · 기간을 누르면 보고서 숫자가 모두 바뀝니다 ✕</span><span style="font-size:12px;font-weight:800;color:#a855f7">제품</span><div class="nv-seg" id="rpSeg"></div><span style="font-size:12px;font-weight:800;color:#a855f7">기간 (여러 달 선택)</span><div class="nv-seg" id="rpMon"></div></div>
 <div id="rpHead" style="margin:10px 0 12px"></div><div id="rpDoc" style="margin:0 0 16px"></div>
 <div class="nv-kpis" id="rpK"></div>
 <div style="display:flex;align-items:center;gap:12px;margin:18px 0 8px"><h3 style="font-size:15px;margin:0">시작 → 지금</h3><span style="font-size:12px;font-weight:800;color:var(--color-fg-muted)">맨 위 막대</span><div class="nv-seg" id="rpTLSeg"></div></div><div id="rpTL"></div>
@@ -630,6 +630,9 @@ window.__INV0 = {
 .lgdX i[style*="border-radius:3px"]{width:18px!important;height:18px!important;vertical-align:-4px!important;margin-right:4px}
 .lgdX i[style*="width:16px"]{width:28px!important;margin-right:4px}
 .lgdX i[style*="height:3px"]{height:4px!important}
+.rpTip{position:relative;padding:7px 12px;border-radius:10px;background:#a855f7;color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 6px 18px rgba(168,85,247,.45);cursor:pointer;white-space:nowrap;animation:rpTipPulse 1.4s ease-in-out infinite}
+.rpTip::after{content:'';position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:0;border-left-color:#a855f7}
+@keyframes rpTipPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
 </style>
 <style>
 #dash-root .nv-bul { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:5px; font-size:13.5px; line-height:1.55; }
@@ -2668,6 +2671,7 @@ window.__INV0 = {
   // 제품 선택 버튼 (모든 탭 공통): 전체 + 제품 5개 · 제품 색 통일
   function prodSeg(e, cur, allV, onPick) { e.replaceChildren(); [[allV, '전체'], ...CP.meta_g.map((g) => [g, g])].forEach(([v, l]) => { const on = v === cur, c = GCOL[v] || '#16a34a', b = el('button', on ? 'on' : ''); b.innerHTML = v === allV ? l : `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${on ? '#fff' : c};margin-right:6px;vertical-align:0"></span>${l}`; b.style.fontWeight = 800; b.style.fontSize = '13px'; if (on) { b.style.background = c; b.style.color = '#fff'; } else b.style.color = v === allV ? 'var(--color-fg)' : c; b.onclick = () => onPick(v); e.append(b); }); }
   let rpScope = 'all', rpSel = [], rpTLMode = 'sum', rpQtyK = 'qty';
+  { const t = document.getElementById('rpTip'); if (t) { let seen = false; try { seen = localStorage.getItem('rpTipSeen') === '1'; } catch (e) {} const hide = () => { t.style.display = 'none'; const nx = t.nextElementSibling; if (nx) nx.style.marginLeft = 'auto'; try { localStorage.setItem('rpTipSeen', '1'); } catch (e) {} }; if (seen) hide(); t.onclick = hide; document.addEventListener('click', (e) => { if (e.target.closest && (e.target.closest('#rpSeg') || e.target.closest('#rpMon'))) hide(); }, true); } }
   const stL2 = (d) => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
   function rpDraw() {
     if (!$('rpRoot')) return;
